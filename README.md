@@ -1,16 +1,20 @@
-# Amplificador estéreo com TDA2004R
+<h1 align="center">Amplificador estéreo com TDA2004R</h1>
 
-[English](README.en.md) · [Abrir a imagem](amplificador_tda2004_esquema.png) · [Esquema editável do Proteus](Amplificador%2010%2B10W%20-%20AU7.DSN)
+<p align="center">Dois canais de áudio, do potenciômetro duplo até o conector de saída.</p>
 
-Desenhei este circuito em 2025 durante meus estudos de eletrônica analógica. Montei o amplificador em bancada e testei seu funcionamento. Guardei o desenho original para estudar o percurso do sinal nos dois canais.
+<p align="center"><a href="README.en.md">English</a> &nbsp;·&nbsp; <a href="Amplificador%2010%2B10W%20-%20AU7.DSN">Esquema editável</a> &nbsp;·&nbsp; <a href="amplificador_tda2004_esquema.png">Esquema completo</a> &nbsp;·&nbsp; <a href="#registro-de-bancada">Bancada</a></p>
 
-> **O que foi medido?** O projeto não preserva as condições de ensaio nem medições de potência. “10+10 W” faz parte do nome histórico do arquivo. A potência de saída da montagem permanece sem confirmação.
+<p align="center"><code>Proteus 8</code> &nbsp; <code>TDA2004R</code> &nbsp; <code>DSN</code></p>
 
-![Esquema estéreo no Proteus, com entrada J1, alimentação J2 e saída J3](amplificador_tda2004_esquema.png)
+Desenhei este amplificador no Proteus em 2025, durante o curso de Eletrônica. Montei o circuito e testei o funcionamento em bancada. O nome histórico do arquivo inclui “10+10 W”, mas não tenho uma medição de potência que confirme esse valor.
 
-## Como ler o esquema
+## Caminho do sinal
 
-Siga o desenho da esquerda para a direita. No conector J1, os sinais passam pelas duas seções do potenciômetro P1. Os cursores levam cada sinal a um capacitor de entrada e, em seguida, ao circuito integrado U1.
+Para comparar os canais, siga o mesmo trecho em cada linha. J1 recebe o áudio, P1 ajusta o nível e os capacitores C10 e C11 acoplam as saídas a J3.
+
+![Dois canais de J1 a J3. A passa por C1 e C10, B passa por C2 e C11.](assets/tda2004r.svg)
+
+O desenho resume os dois percursos. Consulte o esquema completo para a alimentação e as redes de realimentação.
 
 | Trecho | Canal A | Canal B |
 | --- | --- | --- |
@@ -22,7 +26,15 @@ Siga o desenho da esquerda para a direita. No conector J1, os sinais passam pela
 
 O conector J2 aparece na parte inferior esquerda, com as referências +Vs e GND. Os dois canais compartilham a alimentação. A tabela serve para localizar os componentes no desenho. A pinagem precisa ser conferida no componente físico.
 
-## Componentes no esquema
+<details>
+<summary>Ver o desenho original do Proteus</summary>
+
+![Esquema estéreo no Proteus, com entrada J1, alimentação J2 e saída J3](amplificador_tda2004_esquema.png)
+
+</details>
+
+<details>
+<summary>Consultar lista de componentes e valores</summary>
 
 | Referência | Componente/valor |
 | --- | --- |
@@ -43,6 +55,8 @@ O conector J2 aparece na parte inferior esquerda, com as referências +Vs e GND.
 | J3 | Saída de áudio, três pinos |
 
 Os valores acima foram lidos do material do projeto. Confira os componentes e a pinagem antes de reproduzir a montagem. Diferenças de encapsulamento, versão do componente ou biblioteca do Proteus podem alterar a representação.
+
+</details>
 
 ## Abrir o projeto
 
@@ -67,3 +81,7 @@ O esquema não substitui a folha de dados do TDA2004R nem uma revisão elétrica
 ## Licença
 
 Este repositório não declara licença de reutilização.
+
+---
+
+<p align="center"><a href="https://github.com/ViniciusCavassani">Vinicius Cavassani</a> &nbsp;·&nbsp; <a href="https://github.com/ViniciusCavassani/carrinho-esp32-controle-remoto">Carrinho com ESP32</a> &nbsp;·&nbsp; <a href="https://github.com/ViniciusCavassani/amplificador-estereo-tda2004/issues/new">Abrir issue</a></p>
