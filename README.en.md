@@ -1,29 +1,26 @@
 <h1 align="center">TDA2004R stereo amplifier</h1>
 
-<p align="center">Follow both audio channels from the dual potentiometer to the output connector.</p>
+<p align="center">🟢 <strong>Completed project</strong></p>
 
-<p align="center"><a href="README.md">Português</a> &nbsp;·&nbsp; <a href="Amplificador%2010%2B10W%20-%20AU7.DSN">Editable design</a> &nbsp;·&nbsp; <a href="amplificador_tda2004_esquema.png">Full schematic</a> &nbsp;·&nbsp; <a href="#evidence-and-limitations">Bench notes</a></p>
+I designed and assembled a two-channel amplifier for a pair of speakers. One volume control adjusts the left and right channels together.
 
-<p align="center"><code>Proteus 8</code> &nbsp; <code>TDA2004R</code> &nbsp; <code>DSN</code></p>
+<p align="center"><code>TDA2004R</code> &nbsp; <code>Proteus 8</code> &nbsp; <code>Analog electronics</code></p>
 
-I designed this amplifier in 2025 and tested a physical build during my electronics course. “10+10 W” is part of the original filename. The build has no recorded power measurement.
+<p align="center"><a href="README.md">Português</a> &nbsp;·&nbsp; <a href="Amplificador%2010%2B10W%20-%20AU7.DSN">Editable design</a> &nbsp;·&nbsp; <a href="amplificador_tda2004_esquema.png">Full schematic</a> &nbsp;·&nbsp; <a href="#technical-documentation">Components</a></p>
 
 ## Signal path
 
-Start at J1. Follow each half of P1 into the amplifier, then trace C10 and C11 to J3.
+Both channels enter through J1. Each passes through one section of the dual potentiometer P1 and the TDA2004R, then reaches J3 through its own output capacitor.
 
 ![A uses C1 and C10. B uses C2 and C11. Both paths run from J1 to J3.](assets/tda2004r.svg)
 
-This overview omits the supply and feedback networks. Refer to the full schematic for those connections.
+The channels share the supply at J2 and have separate feedback networks.
 
-| Stage | Channel A | Channel B |
-| --- | --- | --- |
-| Input after the dual potentiometer P1 | C1 to INA | C2 to INB |
-| Feedback network | R2, R3, C5 | R4, R5, C7 |
-| Output to J3 | OUTA through C10 | OUTB through C11 |
-| Output RC network | C8 and R6 | C9 and R7 |
+## Results and lessons
 
-J2 is the shared supply connector. Check the component datasheet and actual board before using the diagram for a build. The [Portuguese guide](README.md) lists component values.
+I drew the schematic in Proteus in 2025 and tested the assembled circuit on the bench. Comparing the two channels helped me identify the input, feedback and output stages on the schematic and on the physical circuit.
+
+## Technical documentation
 
 <details>
 <summary>View the original Proteus schematic</summary>
@@ -32,12 +29,20 @@ J2 is the shared supply connector. Check the component datasheet and actual boar
 
 </details>
 
-## Evidence and limitations
+<details>
+<summary>Compare the two channels</summary>
 
-A functional bench test took place. Supply voltage, load impedance, test signal, output voltage, distortion and frequency response were not recorded. A future bench report should include these conditions and the instruments used. The repository contains the editable schematic and a reference image.
+| Stage | Channel A | Channel B |
+| --- | --- | --- |
+| Input after the dual potentiometer P1 | C1 to INA | C2 to INB |
+| Feedback network | R2, R3, C5 | R4, R5, C7 |
+| Output to J3 | OUTA through C10 | OUTB through C11 |
+| Output RC network | C8 and R6 | C9 and R7 |
 
-No reuse license is declared.
+</details>
 
----
+[Component values and DSN instructions in Portuguese](README.md#documentação-técnica)
 
-<p align="center"><a href="https://github.com/ViniciusCavassani">Vinicius Cavassani</a> &nbsp;·&nbsp; <a href="https://github.com/ViniciusCavassani/carrinho-esp32-controle-remoto/blob/main/README.en.md">ESP32 car</a> &nbsp;·&nbsp; <a href="https://github.com/ViniciusCavassani/amplificador-estereo-tda2004/issues/new">Open an issue</a></p>
+**Bench test.** This was a functional test. “10+10 W” is part of the original filename and does not indicate a measured power rating.
+
+> **Assembly.** Check the TDA2004R datasheet, pinout, capacitor polarity, supply, speaker impedance and heat dissipation before powering the circuit.
